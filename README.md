@@ -22,7 +22,7 @@ This package has been made in collaboration with [Dan Johnson](https://github.co
 
 ## Support us
 
-[<img src="https://spatie.be/github-ad-image/laravel-mobile-pass.jpg" width="419px" alt="Support Spatie" />](https://spatie.be/github-ad-click/laravel-mobile-pass)
+[<img src="https://spatie.be/github-ad-image/laravel-mobile-pass-rust.jpg" width="419px" alt="Support Spatie" />](https://spatie.be/github-ad-click/laravel-mobile-pass-rust)
 
 We invest a lot of resources into creating [open source packages](https://spatie.be/open-source). You can support us by [buying one of our paid products](https://spatie.be/open-source/support-us).
 
@@ -30,7 +30,7 @@ We appreciate you sending us a postcard from your hometown, mentioning which of 
 
 ## Documentation
 
-The [documentation](docs/introduction.md) covers installation, credentials, and generating passes with Rust 1.99+ and Laravel Rust 0.3.
+The [documentation](https://spatie.be/docs/laravel-mobile-pass-rust) covers installation, credentials, and generating passes with Rust 1.99+ and Laravel Rust 0.3.
 
 Install the package with Cargo:
 
@@ -38,7 +38,7 @@ Install the package with Cargo:
 cargo add spatie-laravel-mobile-pass@~0.1.0
 ```
 
-The crate's Rust import is `spatie_mobile_pass`. See [Installation & setup](docs/installation-setup.md) for provider and database setup.
+The crate's Rust import is `spatie_mobile_pass`. See [Installation & setup](https://spatie.be/docs/laravel-mobile-pass-rust/v1/installation-setup) for provider and database setup.
 
 ## Testing
 
