@@ -1,0 +1,66 @@
+name: Laravel compatibility
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: laravel-compatibility-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUSTFLAGS: -D warnings
+  RUSTDOCFLAGS: -D warnings
+
+jobs:
+  test:
+    name: Laravel / ${{ matrix.laravel }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - laravel: '0.1.0'
+            package-tools: '0.1.5'
+          - laravel: '0.2.0'
+            package-tools: '0.1.7'
+          - laravel: '0.3.0'
+            package-tools: latest
+          - laravel: latest
+            package-tools: latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Configure template sample
+        if: hashFiles('configure.py') != ''
+        run: python3 configure.py --defaults --no-check --no-github
+      - uses: Swatinem/rust-cache@v2
+      - name: Select framework version
+        env:
+          LARAVEL_VERSION: ${{ matrix.laravel }}
+          PACKAGE_TOOLS_VERSION: ${{ matrix.package-tools }}
+        run: |
+          cargo update
+          if [ "$PACKAGE_TOOLS_VERSION" != latest ]; then
+            cargo update -p spatie-laravel-package-tools --precise "$PACKAGE_TOOLS_VERSION"
+          fi
+          if [ "$LARAVEL_VERSION" = latest ]; then
+            latest=$(curl -fsS https://index.crates.io/la/ra/laravel-rust | jq -rs '[.[] | select(.yanked == false) | .vers | select(test("^0[.][0-9]+[.][0-9]+$"))] | max_by(split(".") | map(tonumber))')
+            cargo update -p laravel-rust --precise "$latest"
+          else
+            cargo update -p laravel-rust --precise "$LARAVEL_VERSION"
+          fi
+          cargo metadata --locked --format-version 1 > "$RUNNER_TEMP/laravel-metadata.json"
+          python3 - "$RUNNER_TEMP/laravel-metadata.json" "${latest:-$LARAVEL_VERSION}" <<'PY'
+          import json
+          import sys
+
+          with open(sys.argv[1]) as metadata:
+              versions = [package["version"] for package in json.load(metadata)["packages"] if package["name"] == "laravel-rust"]
+          if versions != [sys.argv[2]]:
+              raise SystemExit(f"Expected only Laravel {sys.argv[2]}, resolved {versions}")
+          PY
+      - run: cargo test --locked --all-targets --all-features
+      - run: cargo test --locked --doc --all-features
