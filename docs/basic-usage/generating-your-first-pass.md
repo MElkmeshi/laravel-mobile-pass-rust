@@ -22,7 +22,10 @@ Here's an Apple Wallet event ticket. Run this inside your booted application's a
 
 ```rust,no_run
 # async fn issue() -> laravel::Result<()> {
-use spatie_mobile_pass::{save_apple, apple::{ApplePassBuilder, FieldContent, FieldType}};
+use spatie_mobile_pass::save_apple;
+use spatie_mobile_pass::apple::{
+    ApplePassBuilder, FieldContent, FieldType,
+};
 
 let mobile_pass = save_apple(
     ApplePassBuilder::event_ticket()
@@ -30,8 +33,12 @@ let mobile_pass = save_apple(
         .serial_number("BTL-SHEA-0042")
         .description("The Beatles at Shea Stadium")
         .add_field(FieldType::Primary, "event", "Beatles Live at Shea")
-        .field(FieldType::Secondary,
-            FieldContent::new("attendee").value("John Lennon").label("Name"))
+        .field(
+            FieldType::Secondary,
+            FieldContent::new("attendee")
+                .value("John Lennon")
+                .label("Name"),
+        )
         .add_field(FieldType::Auxiliary, "seat", "Floor A, Row 12")
 ).await?;
 
@@ -61,7 +68,10 @@ use spatie_mobile_pass::{Config, save_google};
 use spatie_mobile_pass::google::{BarcodeType, GooglePassBuilder, PassKind};
 
 let config = laravel::config();
-let ticket = GooglePassBuilder::new(PassKind::EventTicket, &config.section::<Config>().google_issuer_id)
+let ticket = GooglePassBuilder::new(
+    PassKind::EventTicket,
+    &config.section::<Config>().google_issuer_id,
+)
     .set_class("beatles-shea-1965")
     .set_attendee_name("John Lennon")
     .set_section("Floor A")
