@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
       - name: Validate next stable patch release
         env:
-          CRATE_NAME: '{{crate_name}}'
+          CRATE_NAME: 'spatie-laravel-mobile-pass'
         run: |
           python3 - <<'PY'
           import json
@@ -90,11 +90,11 @@ jobs:
             and .branch_policies[0].name == "v*"
           '
       - uses: dtolnay/rust-toolchain@stable
-      - run: cargo test --locked --all-targets --all-features
-      - run: cargo test --locked --doc --all-features
-      - run: cargo publish --locked --dry-run --registry crates-io
+      - run: cargo test --locked --all-targets --all-features --features laravel/database-sqlite
+      - run: cargo test --locked --doc --all-features --features laravel/database-sqlite
+      - run: cargo publish --locked --dry-run --registry crates-io --features laravel/database-sqlite
       - uses: rust-lang/crates-io-auth-action@v1
         id: auth
-      - run: cargo publish --locked --registry crates-io
+      - run: cargo publish --locked --registry crates-io --features laravel/database-sqlite
         env:
           CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}

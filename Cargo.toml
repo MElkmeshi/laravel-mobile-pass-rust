@@ -1,28 +1,45 @@
 [package]
-name = {{crate_name_quoted}}
+name = "spatie-laravel-mobile-pass"
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.99"
-authors = [{{author_quoted}}]
-description = {{description_quoted}}
+authors = ["Freek Van der Herten <freek@spatie.be>"]
+description = "Generate mobile passes for iOS and Android"
 license = "MIT"
-repository = "https://github.com/{{owner}}/{{repository}}"
-documentation = "https://github.com/{{owner}}/{{repository}}/tree/main/docs"
+repository = "https://github.com/spatie/laravel-mobile-pass-rust"
+documentation = "https://spatie.be/docs/laravel-mobile-pass-rust"
 readme = "README.md"
 keywords = ["spatie"]
 categories = ["development-tools"]
-publish = false
-include = ["/src/", "/tests/", "!/tests/**/__pycache__/**", "!/tests/**/*.pyc", "/build.rs", "/docs/", "/README.md", "/LICENSE.md", "/CHANGELOG.md", "/CONTRIBUTING.md", "/SECURITY.md", "/Cargo.lock"]
+include = ["/src/", "/database/", "/tests/", "!/tests/**/__pycache__/**", "!/tests/**/*.pyc", "/build.rs", "/docs/", "/README.md", "/LICENSE.md", "/CHANGELOG.md", "/CONTRIBUTING.md", "/SECURITY.md", "/Cargo.lock"]
 
 [lib]
-name = "{{crate_import}}"
+name = "spatie_mobile_pass"
+
+[package.metadata.docs.rs]
+features = ["laravel/database-sqlite"]
 
 [dependencies]
-laravel = { package = "laravel-rust", version = ">=0.1.0, <1.0", default-features = false }
-spatie-laravel-package-tools = ">=0.1.5, <1.0"
+laravel = { package = "laravel-rust", version = "0.3", default-features = false, features = ["database"] }
+spatie-laravel-package-tools = { version = "0.1.8", features = ["database"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+openssl = "0.10"
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
+sha1 = "0.10"
+sha2 = "0.10"
+hmac = "0.12"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+subtle = "2"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "http2"] }
+async-trait = "0.1"
 
 [dev-dependencies]
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+laravel = { package = "laravel-rust", version = "0.3", default-features = false, features = ["database-sqlite"] }
 
 [lints.rust]
 unsafe_code = "forbid"

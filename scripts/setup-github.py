@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPOSITORY = "{{owner}}/{{repository}}"
-CRATE = "{{crate_name}}"
+REPOSITORY = "spatie/laravel-mobile-pass-rust"
+CRATE = "spatie-laravel-mobile-pass"
 POLICY = {"protected_branches": False, "custom_branch_policies": True}
 TAG_RULESET = {
     "name": "Release tags: maintainers and admins",
@@ -182,7 +182,7 @@ def main():
         f"   Owner: {owner}; repository: {repository}; workflow: release.yml; environment: release."
     )
     print(
-        "4. Future authorized releases must be the next stable patch on main. The generated workflow rejects major/minor bumps. See docs/releasing.md."
+        "4. Future authorized releases must be the next stable patch on main. The release workflow rejects major/minor bumps."
     )
     return status
 

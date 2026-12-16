@@ -1,0 +1,14 @@
+{
+  "description": "Hello!",
+  "formatVersion": 1,
+  "organizationName": "My organization",
+  "passTypeIdentifier": "pass.com.example",
+  "serialNumber": "123456",
+  "teamIdentifier": "ABCD1234EF",
+  "eventTicket": {
+    "headerFields": [{"key": "event", "label": "Event", "value": "Laracon EU"}],
+    "primaryFields": [{"key": "venue", "label": "Venue", "value": "Amsterdam"}],
+    "secondaryFields": [{"key": "name", "label": "Name", "value": "Dan Johnson"}],
+    "auxiliaryFields": [{"key": "seat", "label": "Seat", "value": "A12"}]
+  }
+}

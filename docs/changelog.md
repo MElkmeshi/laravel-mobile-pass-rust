@@ -1,6 +1,6 @@
 ---
 title: Changelog
-weight: 6
+weight: 8
 ---
 
-See the [changelog on GitHub](https://github.com/{{owner}}/{{repository}}/blob/main/CHANGELOG.md).
+All notable changes to spatie-laravel-mobile-pass are documented [on GitHub](https://github.com/spatie/laravel-mobile-pass-rust/blob/main/CHANGELOG.md).

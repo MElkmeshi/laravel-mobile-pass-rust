@@ -1,6 +1,6 @@
 ---
 title: v1
-slogan: {{description_quoted}}
-githubUrl: https://github.com/{{owner}}/{{repository}}
+slogan: "Generate mobile passes for iOS and Android"
+githubUrl: https://github.com/spatie/laravel-mobile-pass-rust
 branch: main
 ---

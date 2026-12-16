@@ -22,10 +22,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - laravel: '0.1.0'
-            package-tools: '0.1.5'
-          - laravel: '0.2.0'
-            package-tools: '0.1.7'
           - laravel: '0.3.0'
             package-tools: latest
           - laravel: latest
@@ -62,5 +58,5 @@ jobs:
           if versions != [sys.argv[2]]:
               raise SystemExit(f"Expected only Laravel {sys.argv[2]}, resolved {versions}")
           PY
-      - run: cargo test --locked --all-targets --all-features
-      - run: cargo test --locked --doc --all-features
+      - run: cargo test --locked --all-targets --all-features --features laravel/database-sqlite
+      - run: cargo test --locked --doc --all-features --features laravel/database-sqlite
