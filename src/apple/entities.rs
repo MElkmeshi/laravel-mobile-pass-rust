@@ -100,7 +100,7 @@ impl Color {
             .and_then(|s| s.strip_suffix(')'))
             .ok_or_else(|| Error::InvalidPass("invalid RGB color".into()))?;
         let values: std::result::Result<Vec<u8>, _> =
-            body.split(',').map(|s| s.trim().parse()).collect();
+            body.split(',').map(|s| s.trim().parse::<u8>()).collect();
         match values.ok().as_deref() {
             Some([r, g, b]) => Ok(Self(*r, *g, *b)),
             _ => Err(Error::InvalidPass("invalid RGB color".into())),
