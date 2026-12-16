@@ -27,10 +27,10 @@ serde_json = "1"
 thiserror = "2"
 openssl = "0.10"
 zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
-sha1 = "0.10"
-sha2 = "0.10"
-hmac = "0.12"
-base64 = "0.22"
+sha1 = "0.11"
+sha2 = "0.11.3"
+hmac = "0.13"
+base64 = "0.23.1"
 chrono = { version = "0.4", features = ["serde"] }
 uuid = { version = "1", features = ["v4", "serde"] }
 subtle = "2"

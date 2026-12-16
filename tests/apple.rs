@@ -723,13 +723,8 @@ fn signed_archive_verifies_real_certificate_chain_and_every_asset_hash() {
     );
     assert_eq!(reader.file_content("icon.png"), Some(png().as_slice()));
     assert_eq!(
-        reader
-            .manifest_property("icon.png")
-            .unwrap()
-            .as_str()
-            .unwrap()
-            .len(),
-        40
+        reader.manifest_property("icon.png"),
+        Some(&json!("4e603352c0a4eb69b668ddcc6914828ab9930e6e"))
     );
     assert!(reader.file_content("missing").is_none());
     assert!(reader.pass_property("missing.key").is_none());
