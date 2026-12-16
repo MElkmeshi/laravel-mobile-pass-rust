@@ -13,6 +13,8 @@ concurrency:
 
 jobs:
   publish:
+    # The first version is published manually before trusted publishing is configured.
+    if: github.ref_name != 'v0.1.0'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: release
